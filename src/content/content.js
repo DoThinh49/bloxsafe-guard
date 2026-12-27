@@ -473,9 +473,18 @@
       .bsg-btn-ghost { background: transparent; color: #9bb8c4; font-size: 12px; margin-left: auto; }
       .bsg-btn-ghost:hover { color: #eef6f8; }
       .bsg-status-note { font-size: 12px; color: #38e4ff; margin-top: 6px; min-height: 16px; }
+      .bsg-ext-note {
+        padding: 10px 20px 12px;
+        background: #04090c;
+        border-top: 1px solid #152b35;
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: #9bb8c4;
+      }
       @media (max-width: 480px) {
         .bsg-backdrop { padding: 10px; }
         .bsg-header, .bsg-body, .bsg-actions { padding: 14px 16px; }
+        .bsg-ext-note { padding: 10px 16px 12px; }
         .bsg-compare { grid-template-columns: 1fr; }
         .bsg-btn { min-height: 44px; flex: 1 1 auto; }
         .bsg-btn-ghost { margin-left: 0; width: 100%; }
@@ -495,6 +504,7 @@
 
     let currentResult = initialResult;
     let redirectChain = [initialResult.normalizedUrl || initialResult.input];
+    let trustConfirmStep = 0;
 
     function render(resolving = false, copyFeedback = '') {
       const risk = currentResult.risk;
@@ -523,10 +533,13 @@
            </div>`
         : '';
 
+      const canOpenWebUrl = /^https?:\/\//i.test(currentResult.normalizedUrl || '');
       const showUnshortenBtn = currentResult.isShortener && !currentResult.isIpLogger && redirectChain.length === 1;
       const showSafeJoinBtn = currentResult.risk === 'safe' && currentResult.isOfficialRoblox && currentResult.robloxInfo;
       const showDirectAppBtn = Boolean(showSafeJoinBtn && currentResult.robloxInfo.appLaunchUrl);
-      const showProceedBtn = currentResult.risk === 'warning';
+      const showProceedBtn = currentResult.risk === 'warning' && canOpenWebUrl;
+      const showTrustDangerBtn = currentResult.risk === 'danger' && canOpenWebUrl;
+      const showExtNotice = currentResult.risk === 'danger' || currentResult.risk === 'warning';
 
       shadow.innerHTML = `
         <style>${getShadowModalCss()}</style>
@@ -553,7 +566,9 @@
               ${showUnshortenBtn ? `<button class="bsg-btn bsg-btn-warn" id="bsg-unshorten" type="button" ${resolving ? 'disabled' : ''}>${escapeHtml(t('modal_btn_unshorten'))}</button>` : ''}
               ${risk === 'danger' ? `<button class="bsg-btn bsg-btn-secondary" id="bsg-copy-report" type="button">${escapeHtml(t('btn_copy_report'))}</button>` : ''}
               ${showProceedBtn ? `<button class="bsg-btn bsg-btn-ghost" id="bsg-proceed" type="button">${escapeHtml(t('modal_btn_proceed'))}</button>` : ''}
+              ${showTrustDangerBtn ? `<button class="bsg-btn bsg-btn-ghost" id="bsg-trust-open" type="button">${escapeHtml(trustConfirmStep === 1 ? t('modal_btn_trust_open_confirm') : t('modal_btn_trust_open'))}</button>` : ''}
             </div>
+            ${showExtNotice ? `<div class="bsg-ext-note">${escapeHtml(t('ext_notice_footer'))}</div>` : ''}
           </div>
         </div>
       `;
@@ -593,6 +608,7 @@
           if (resp && resp.ok && resp.analysis) {
             currentResult = resp.analysis;
             redirectChain = resp.redirectChain || redirectChain;
+            trustConfirmStep = 0;
             applyResultToAnchor(anchor, currentResult);
             if (currentResult.risk === Detector.RISK.DANGER) {
               sendMessageSafe({
@@ -629,6 +645,22 @@
       if (proceedBtn) {
         proceedBtn.addEventListener('click', () => {
           const targetHref = currentResult.normalizedUrl;
+          closeModal();
+          window.open(targetHref, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      const trustOpenBtn = shadow.getElementById('bsg-trust-open');
+      if (trustOpenBtn) {
+        trustOpenBtn.addEventListener('click', async () => {
+          if (trustConfirmStep === 0) {
+            trustConfirmStep = 1;
+            render(false, t('modal_trust_warn'));
+            return;
+          }
+          const targetHref = currentResult.normalizedUrl;
+          const targetHost = currentResult.hostname;
+          await sendMessageSafe({ type: 'ALLOW_ONCE', hostname: targetHost });
           closeModal();
           window.open(targetHref, '_blank', 'noopener,noreferrer');
         });
@@ -736,6 +768,7 @@
                 ${escapeHtml(confirmUnlock ? t('clone_btn_ignore_confirm') : t('clone_btn_ignore'))}
               </button>
             </div>
+            <div class="bsg-ext-note">${escapeHtml(t('ext_notice_footer'))}</div>
           </div>
         </div>
       `;

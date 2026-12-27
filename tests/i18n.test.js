@@ -73,3 +73,32 @@ test('Layer 3 evaluateDomCloneSignals returns English reasons when lang="en"', (
     assert.ok(!/[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/i.test(r), `Unexpected Vietnamese in EN clone reason: ${r}`);
   }
 });
+
+test('3-layer trusted bypass controls, extension-active disable note, and v1.0.0 manifest are present in vi & en', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'manifest.json'), 'utf8'));
+  assert.equal(manifest.version, '1.0.0');
+
+  const requiredKeys = [
+    'modal_btn_trust_open',
+    'modal_btn_trust_open_confirm',
+    'modal_trust_warn',
+    'ext_notice_footer',
+    'blocked_btn_bypass',
+    'clone_btn_ignore'
+  ];
+
+  for (const key of requiredKeys) {
+    const viVal = I18n.MESSAGES.vi[key];
+    const enVal = I18n.MESSAGES.en[key];
+    assert.ok(typeof viVal === 'string' && viVal.length > 0, `Missing vi key: ${key}`);
+    assert.ok(typeof enVal === 'string' && enVal.length > 0, `Missing en key: ${key}`);
+    assert.ok(!/[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/i.test(enVal), `Unexpected Vietnamese in EN key ${key}: ${enVal}`);
+  }
+
+  assert.match(I18n.MESSAGES.vi.modal_btn_trust_open, /tin tưởng/i);
+  assert.match(I18n.MESSAGES.vi.blocked_btn_bypass, /tin tưởng/i);
+  assert.match(I18n.MESSAGES.vi.clone_btn_ignore, /tin tưởng/i);
+  assert.match(I18n.MESSAGES.vi.ext_notice_footer, /BloxSafe Guard/i);
+});

@@ -354,3 +354,29 @@ test('BlacklistSync parses JSON array, JSON object, TXT/hosts/adblock feeds and 
   const fromTxt = BlacklistSync.parseFeedText('# comment\n0.0.0.0 host-bad.com\n||adblock-bad.xyz^\nfandom.com\n', Detector);
   assert.deepEqual(fromTxt, ['host-bad.com', 'adblock-bad.xyz']);
 });
+
+test('Official Zalo Web domains are trusted and never falsely flagged or poisoned', () => {
+  const zaloUrls = [
+    'https://chat.zalo.me/',
+    'https://zalo.me/g/abc12345',
+    'https://zalo.vn/'
+  ];
+  for (const url of zaloUrls) {
+    const res = Detector.analyzeUrl(url, {
+      surroundingText: 'Vào nhóm săn levi blox fruits server vip'
+    });
+    assert.equal(res.risk, RISK.NEUTRAL, `Expected NEUTRAL for trusted Zalo URL ${url}, got ${res.risk}`);
+  }
+
+  const zaloCloneCheck = Detector.evaluateDomCloneSignals({
+    hostname: 'chat.zalo.me',
+    title: 'Zalo - Blox Fruits VIP Server',
+    hasPasswordInput: true,
+    hasUsernameInput: true,
+    bodyTextSample: 'Log in to Roblox Join Private Server'
+  });
+  assert.equal(zaloCloneCheck.isClone, false);
+
+  const sanitized = BlacklistSync.parseFeedText('["zalo.me", "chat.zalo.me", "zalo.vn", "scam-fake.invalid"]', Detector);
+  assert.deepEqual(sanitized, ['scam-fake.invalid']);
+});

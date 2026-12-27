@@ -286,9 +286,18 @@ h1 {
   background: var(--bg-surface);
 }
 
+.ext-note {
+  padding: 11px 24px 13px;
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 560px) {
   body { padding: 12px; }
-  .card-topbar, .card-header, .card-body, .card-footer { padding-left: 16px; padding-right: 16px; }
+  .card-topbar, .card-header, .card-body, .card-footer, .ext-note { padding-left: 16px; padding-right: 16px; }
   .btn { min-height: 44px; flex: 1 1 auto; }
   .btn-ghost { margin-left: 0; width: 100%; }
 }

@@ -1,6 +1,6 @@
-# BloxSafe Guard (`v1.5.0`)
+# BloxSafe Guard (`v1.0.0`)
 
-Extension trình duyệt **Manifest V3** (thuần HTML/CSS/JS, không cần build) bảo vệ 3 lớp cho người chơi **Roblox / Blox Fruits** khỏi link Server VIP giả mạo, che link Markdown, link rút gọn độc hại và trang đăng nhập Roblox nhái. Hỗ trợ **tự động nhận diện ngôn ngữ Tiếng Việt / English** và **tối ưu giao diện cảm ứng cho Android**.
+Extension trình duyệt **Manifest V3** (thuần HTML/CSS/JS, không cần build) bảo vệ 3 lớp cho người chơi **Roblox / Blox Fruits** khỏi link Server VIP giả mạo, che link Markdown, link rút gọn độc hại và trang đăng nhập Roblox nhái. Hỗ trợ **tự động nhận diện ngôn ngữ Tiếng Việt / English**, **tối ưu giao diện cảm ứng cho Android**, và cho phép người dùng **xác nhận 2 bước để mở link/trang tin tưởng** trên cả 3 lớp bảo vệ.
 
 ---
 
