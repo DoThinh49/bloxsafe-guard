@@ -394,92 +394,92 @@
   function getShadowModalCss() {
     return `
       * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-      :focus-visible { outline: 2px solid #38e4ff; outline-offset: 2px; }
+      :focus-visible { outline: 2px solid #9aa9ff; outline-offset: 2px; }
       .bsg-backdrop {
-        position: fixed; inset: 0; background: rgba(4, 10, 14, 0.84);
+        position: fixed; inset: 0; background: rgba(11, 12, 14, 0.84);
         backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center;
         padding: 16px; pointer-events: auto; overflow-y: auto;
-        animation: bsgFade 180ms cubic-bezier(0.16, 1, 0.3, 1);
+        animation: bsgFade 160ms cubic-bezier(0.16, 1, 0.3, 1);
       }
       @keyframes bsgFade { from { opacity: 0; } to { opacity: 1; } }
       .bsg-card {
-        width: 100%; max-width: 530px; background: #0c1a20; color: #eef6f8;
-        border-radius: 16px; border: 1px solid #2c5162; box-shadow: 0 24px 64px rgba(2, 8, 12, 0.72);
+        width: 100%; max-width: 540px; background: #18191c; color: #f2f3f5;
+        border-radius: 14px; border: 1px solid #3f424a;
         overflow: hidden; margin: auto;
       }
-      .bsg-card.danger { border-color: #7f1d24; }
-      .bsg-card.warning { border-color: #6b4b12; }
-      .bsg-card.safe { border-color: #175d4a; }
+      .bsg-card.danger { border-color: #63282e; }
+      .bsg-card.warning { border-color: #614d20; }
+      .bsg-card.safe { border-color: #24593e; }
       .bsg-header {
         padding: 18px 20px; display: flex; align-items: flex-start; gap: 13px;
-        border-bottom: 1px solid #1c3642;
+        border-bottom: 1px solid #2e3037;
       }
-      .bsg-card.danger .bsg-header { background: #290e12; border-bottom-color: #7f1d24; }
-      .bsg-card.warning .bsg-header { background: #281d08; border-bottom-color: #6b4b12; }
-      .bsg-card.safe .bsg-header { background: #082721; border-bottom-color: #175d4a; }
+      .bsg-card.danger .bsg-header { background: #2a171a; border-bottom-color: #63282e; }
+      .bsg-card.warning .bsg-header { background: #282112; border-bottom-color: #614d20; }
+      .bsg-card.safe .bsg-header { background: #14261d; border-bottom-color: #24593e; }
       .bsg-icon {
         width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
         flex-shrink: 0; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
       }
       .bsg-icon svg { width: 20px; height: 20px; }
-      .bsg-card.danger .bsg-icon { color: #f87171; border-color: #7f1d24; }
-      .bsg-card.warning .bsg-icon { color: #fbbf24; border-color: #6b4b12; }
-      .bsg-card.safe .bsg-icon { color: #34d399; border-color: #175d4a; }
+      .bsg-card.danger .bsg-icon { color: #f25f64; border-color: #63282e; }
+      .bsg-card.warning .bsg-icon { color: #f7c552; border-color: #614d20; }
+      .bsg-card.safe .bsg-icon { color: #2dc770; border-color: #24593e; }
       .bsg-title { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.3; letter-spacing: -0.015em; }
-      .bsg-sub { font-size: 12px; color: #9bb8c4; margin-top: 4px; }
+      .bsg-sub { font-size: 12px; color: #b5bac1; margin-top: 4px; }
       .bsg-card.danger .bsg-sub { color: #fecdd3; }
       .bsg-card.warning .bsg-sub { color: #fde68a; }
-      .bsg-card.safe .bsg-sub { color: #a7f3d0; }
+      .bsg-card.safe .bsg-sub { color: #bbf7d0; }
       .bsg-body { padding: 18px 20px; font-size: 13.5px; line-height: 1.55; }
       .bsg-domain-box {
-        background: #060d10; border: 1px solid #1c3642; border-radius: 8px;
+        background: #111214; border: 1px solid #2e3037; border-radius: 8px;
         padding: 10px 12px; margin-bottom: 14px; font-family: ui-monospace, Consolas, monospace;
-        font-size: 12px; overflow-wrap: anywhere; color: #eef6f8;
+        font-size: 12px; overflow-wrap: anywhere; color: #f2f3f5;
       }
       .bsg-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-      .bsg-compare-item { background: #060d10; border: 1px solid #1c3642; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
-      .bsg-compare-item.bad { border-color: #7f1d24; }
-      .bsg-compare-item.good { border-color: #175d4a; }
-      .bsg-compare-label { color: #9bb8c4; font-size: 11px; margin-bottom: 3px; }
+      .bsg-compare-item { background: #111214; border: 1px solid #2e3037; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+      .bsg-compare-item.bad { border-color: #63282e; }
+      .bsg-compare-item.good { border-color: #24593e; }
+      .bsg-compare-label { color: #949ba4; font-size: 11px; margin-bottom: 3px; }
       .bsg-bad { color: #fecdd3; font-weight: 700; font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
-      .bsg-good { color: #a7f3d0; font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
-      .bsg-reasons { margin: 0 0 12px; padding-left: 18px; color: #eef6f8; }
+      .bsg-good { color: #bbf7d0; font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
+      .bsg-reasons { margin: 0 0 12px; padding-left: 18px; color: #f2f3f5; }
       .bsg-reasons li { margin-bottom: 6px; }
       .bsg-chain {
-        background: #060d10; border: 1px dashed #2c5162; border-radius: 8px;
+        background: #111214; border: 1px dashed #3f424a; border-radius: 8px;
         padding: 10px 12px; margin-bottom: 14px; font-size: 12px;
       }
-      .bsg-chain-step { font-family: ui-monospace, Consolas, monospace; color: #38e4ff; margin-top: 4px; overflow-wrap: anywhere; }
+      .bsg-chain-step { font-family: ui-monospace, Consolas, monospace; color: #9aa9ff; margin-top: 4px; overflow-wrap: anywhere; }
       .bsg-actions {
         display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 20px;
-        background: #060d10; border-top: 1px solid #1c3642;
+        background: #1e1f22; border-top: 1px solid #2e3037;
       }
       .bsg-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        border: 1px solid transparent; border-radius: 8px; min-height: 38px; padding: 0 14px;
+        border: 1px solid transparent; border-radius: 8px; min-height: 36px; padding: 0 13px;
         font-size: 12.5px; font-weight: 600; cursor: pointer; touch-action: manipulation;
-        transition: background 140ms ease, transform 140ms ease;
+        transition: background 120ms ease, transform 120ms ease;
       }
       .bsg-btn:active { transform: scale(0.98); }
       .bsg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-      .bsg-btn-primary { background: #10b981; color: #031f16; }
-      .bsg-btn-primary:hover { background: #34d399; }
-      .bsg-btn-accent { background: #38e4ff; color: #041519; }
-      .bsg-btn-accent:hover { background: #67ecff; }
-      .bsg-btn-warn { background: #f59e0b; color: #211402; }
-      .bsg-btn-warn:hover { background: #fbbf24; }
-      .bsg-btn-secondary { background: #102129; color: #eef6f8; border-color: #2c5162; }
-      .bsg-btn-secondary:hover { background: #162e39; }
-      .bsg-btn-ghost { background: transparent; color: #9bb8c4; font-size: 12px; margin-left: auto; }
-      .bsg-btn-ghost:hover { color: #eef6f8; }
-      .bsg-status-note { font-size: 12px; color: #38e4ff; margin-top: 6px; min-height: 16px; }
+      .bsg-btn-primary { background: #23a55a; color: #041a0d; }
+      .bsg-btn-primary:hover { background: #2dc770; }
+      .bsg-btn-accent { background: #5865f2; color: #ffffff; }
+      .bsg-btn-accent:hover { background: #4752c4; }
+      .bsg-btn-warn { background: #f0b232; color: #1a1202; }
+      .bsg-btn-warn:hover { background: #f7c552; }
+      .bsg-btn-secondary { background: #2b2d31; color: #f2f3f5; border-color: #3f424a; }
+      .bsg-btn-secondary:hover { background: #35373e; }
+      .bsg-btn-ghost { background: transparent; color: #b5bac1; font-size: 12px; margin-left: auto; }
+      .bsg-btn-ghost:hover { color: #f2f3f5; background: #2b2d31; }
+      .bsg-status-note { font-size: 12px; color: #9aa9ff; margin-top: 6px; min-height: 16px; }
       .bsg-ext-note {
         padding: 10px 20px 12px;
-        background: #04090c;
-        border-top: 1px solid #152b35;
+        background: #111214;
+        border-top: 1px solid #2e3037;
         font-size: 11.5px;
         line-height: 1.5;
-        color: #9bb8c4;
+        color: #949ba4;
       }
       @media (max-width: 480px) {
         .bsg-backdrop { padding: 10px; }
@@ -733,7 +733,7 @@
       shadow.innerHTML = `
         <style>${getShadowModalCss()}
           .bsg-backdrop { background: rgba(34, 8, 12, 0.94); }
-          .bsg-card { max-width: 560px; border: 1px solid #f87171; }
+          .bsg-card { max-width: 560px; border: 1px solid #f25f64; }
         </style>
         <div class="bsg-backdrop">
           <div class="bsg-card danger" role="alertdialog" aria-modal="true" aria-labelledby="bsg-clone-title">

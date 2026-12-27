@@ -54,6 +54,9 @@
       rail_l2_title: 'Chặn mở tab giả và giải mã link rút gọn',
       rail_l3: 'Chặn web nhái',
       rail_l3_title: 'Chặn trang đăng nhập Roblox giả mạo',
+      status_all_on: 'Đang bật đủ 3 lớp bảo vệ',
+      status_partial: 'Đang bật {active}/3 lớp bảo vệ',
+      status_paused: 'Đang tạm tắt bảo vệ',
       master_toggle_aria: 'Bật hoặc tắt lá chắn BloxSafe Guard',
       stat_blocked: 'Đã chặn',
       stat_verified: 'Roblox thật',
@@ -66,7 +69,7 @@
 
       // Tab 1: Inspector & Username
       inspect_label: 'Kiểm tra link Server VIP, Profile hoặc link rút gọn',
-      inspect_placeholder: 'Dán link roblox.com/share?... hoặc link Markdown',
+      inspect_placeholder: 'Dán link VIP hoặc Markdown...',
       inspect_btn: 'Soi ngay',
       inspect_btn_loading: 'Đang soi...',
       inspect_helper: 'Hỗ trợ dán cả câu chat hoặc link Markdown trên Discord; giải mã link rút gọn không gửi cookie.',
@@ -84,7 +87,7 @@
       btn_copy_report: 'Copy báo cáo gửi Mod',
       btn_block_domain: 'Chặn tên miền',
       username_label: 'Vào phòng bằng Username Roblox (không cần link)',
-      username_placeholder: 'Nhập Username chủ phòng (vd: TenNguoiChoi)',
+      username_placeholder: 'Nhập Username Roblox...',
       username_btn: 'Tìm trên Roblox',
       username_err: 'Username Roblox gồm 3–20 ký tự chữ, số hoặc dấu gạch dưới (_).',
 
@@ -250,6 +253,9 @@
       rail_l2_title: 'Blocks phishing tabs before load and unshortens redirect chains',
       rail_l3: 'Fake login',
       rail_l3_title: 'Blocks cloned Roblox login forms on unknown domains',
+      status_all_on: 'All 3 protection layers active',
+      status_partial: '{active} of 3 protection layers active',
+      status_paused: 'Protection paused',
       master_toggle_aria: 'Enable or disable BloxSafe Guard protection',
       stat_blocked: 'Blocked',
       stat_verified: 'Verified',
@@ -262,7 +268,7 @@
 
       // Tab 1: Inspector & Username
       inspect_label: 'Inspect VIP Server, Profile, or shortened link',
-      inspect_placeholder: 'Paste roblox.com/share?... or Discord Markdown link',
+      inspect_placeholder: 'Paste VIP or Markdown link...',
       inspect_btn: 'Inspect',
       inspect_btn_loading: 'Checking...',
       inspect_helper: 'Supports full chat messages and Discord Markdown links; unshortens safely without sending cookies.',
@@ -280,7 +286,7 @@
       btn_copy_report: 'Copy Mod report',
       btn_block_domain: 'Block domain',
       username_label: 'Join safely by Roblox Username (no link needed)',
-      username_placeholder: 'Enter host Roblox username...',
+      username_placeholder: 'Roblox username...',
       username_btn: 'Find on Roblox',
       username_err: 'Roblox usernames are 3–20 letters, numbers, or underscores (_).',
 

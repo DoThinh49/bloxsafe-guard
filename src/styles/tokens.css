@@ -1,6 +1,4 @@
-/* BloxSafe Guard — Shared Self-Hosted Fonts & Semantic Design Tokens
- * Direction: Abyssal Sentinel (Operate Mode — ui-ux-pro-max + impeccable)
- */
+/* BloxSafe Guard — Shared Self-Hosted Fonts & Semantic Design Tokens */
 
 /* Self-hosted Be Vietnam Pro (Full Vietnamese + Latin subsets, 400/500/600/700) */
 @font-face {
@@ -79,46 +77,49 @@
 }
 
 :root {
-  /* Palette — Abyssal Sentinel (Deep Oceanic Obsidian-Teal) */
-  --bg-canvas: #071115;
-  --bg-shell: #0c1a20;
-  --bg-surface: #102129;
-  --bg-inset: #060d10;
-  --bg-hover: #162e39;
+  /* Palette — Discord-Native Dark Graphite */
+  --bg-well: #111214;
+  --bg-canvas: #18191c;
+  --bg-subtle: #1e1f22;
+  --bg-surface: #23252a;
+  --bg-control: #2b2d31;
+  --bg-hover: #35373e;
 
-  --border-subtle: #1c3642;
-  --border-strong: #2c5162;
+  --border-subtle: #2e3037;
+  --border-strong: #3f424a;
 
-  --text-primary: #eef6f8;
-  --text-secondary: #9bb8c4;
-  --text-muted: #7696a4;
+  --text-primary: #f2f3f5;
+  --text-secondary: #b5bac1;
+  --text-muted: #949ba4;
 
-  /* Brand Interactive Accent (Arctic Teal) */
-  --accent: #38e4ff;
-  --accent-solid: #0ea5b7;
-  --accent-surface: #0a2a33;
-  --accent-border: #195e6e;
-  --on-accent: #041519;
+  /* Primary Interactive Accent (Discord Blurple) */
+  --accent: #5865f2;
+  --accent-hover: #4752c4;
+  --accent-text: #9aa9ff;
+  --accent-surface: #202442;
+  --accent-border: #3d4785;
+  --on-accent: #ffffff;
 
-  /* Semantic States */
-  --safe: #34d399;
-  --safe-solid: #10b981;
-  --safe-surface: #082721;
-  --safe-border: #175d4a;
-  --safe-text: #a7f3d0;
-  --on-safe: #031f16;
+  /* Semantic States (WCAG AA >= 4.5:1 verified) */
+  --safe: #2dc770;
+  --safe-solid: #23a55a;
+  --safe-surface: #14261d;
+  --safe-border: #24593e;
+  --safe-text: #bbf7d0;
+  --on-safe: #041a0d;
 
-  --warn: #fbbf24;
-  --warn-solid: #f59e0b;
-  --warn-surface: #281d08;
-  --warn-border: #6b4b12;
+  --warn: #f7c552;
+  --warn-solid: #f0b232;
+  --warn-surface: #282112;
+  --warn-border: #614d20;
   --warn-text: #fde68a;
-  --on-warn: #211402;
+  --on-warn: #1a1202;
 
-  --danger: #f87171;
-  --danger-solid: #dc2626;
-  --danger-surface: #290e12;
-  --danger-border: #7f1d24;
+  --danger: #f25f64;
+  --danger-solid: #da373c;
+  --danger-hover: #b9292e;
+  --danger-surface: #2a171a;
+  --danger-border: #63282e;
   --danger-text: #fecdd3;
   --on-danger: #ffffff;
 
@@ -136,21 +137,20 @@
 
   /* Radii & Elevation */
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-pill: 999px;
-  --shadow-modal: 0 20px 52px rgba(2, 8, 12, 0.65);
+  --shadow-modal: 0 20px 56px rgba(0, 0, 0, 0.58);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 140ms;
-  --dur-base: 210ms;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
 
   /* Focus Ring */
-  --focus-ring: #38e4ff;
+  --focus-ring: #9aa9ff;
 }
 
-/* Browser Surface Theming */
 *,
 *::before,
 *::after {
@@ -158,7 +158,7 @@
 }
 
 ::selection {
-  background: rgba(56, 228, 255, 0.25);
+  background: rgba(88, 101, 242, 0.35);
   color: var(--text-primary);
 }
 
@@ -181,7 +181,7 @@ h1, h2, h3 {
 
 input, button, select, textarea {
   font-family: inherit;
-  caret-color: var(--accent);
+  caret-color: var(--accent-text);
 }
 
 button, a, label, summary, [role="tab"] {

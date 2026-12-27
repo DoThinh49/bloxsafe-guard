@@ -53,7 +53,6 @@
   }
 
   const launchBtn = document.getElementById('btn-launch-app');
-  launchBtn.focus();
   launchBtn.addEventListener('click', triggerAppLaunch);
 
   document.getElementById('btn-open-web').addEventListener('click', () => {

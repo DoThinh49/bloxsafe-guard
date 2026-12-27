@@ -42,6 +42,10 @@
 
   function sendMsg(payload) {
     return new Promise((resolve) => {
+      if (typeof chrome === 'undefined' || !chrome.runtime || typeof chrome.runtime.sendMessage !== 'function') {
+        resolve({ ok: false });
+        return;
+      }
       chrome.runtime.sendMessage(payload, (resp) => {
         if (chrome.runtime.lastError) {
           resolve({ ok: false, error: chrome.runtime.lastError.message });
@@ -109,13 +113,36 @@
   });
 
   // =========================================================================
-  // Render State & 3-Layer Shield Rail
+  // Render State & Live Protection Status Summary
   // =========================================================================
-  function updateShieldRail(settings) {
+  function updateShieldStatus(settings) {
     const masterOn = settings.enabled !== false;
-    document.getElementById('rail-l1').classList.toggle('active', masterOn && settings.layer1Enabled !== false);
-    document.getElementById('rail-l2').classList.toggle('active', masterOn && settings.layer2Enabled !== false);
-    document.getElementById('rail-l3').classList.toggle('active', masterOn && settings.layer3Enabled !== false);
+    const dot = document.getElementById('status-dot');
+    const text = document.getElementById('status-text');
+    if (!dot || !text) return;
+
+    if (!masterOn) {
+      dot.className = 'status-dot';
+      text.textContent = t('status_paused');
+      return;
+    }
+
+    const activeCount = [
+      settings.layer1Enabled !== false,
+      settings.layer2Enabled !== false,
+      settings.layer3Enabled !== false
+    ].filter(Boolean).length;
+
+    if (activeCount === 3) {
+      dot.className = 'status-dot active';
+      text.textContent = t('status_all_on');
+    } else if (activeCount === 0) {
+      dot.className = 'status-dot';
+      text.textContent = t('status_paused');
+    } else {
+      dot.className = 'status-dot partial';
+      text.textContent = t('status_partial', { active: activeCount });
+    }
   }
 
   function renderState(data) {
@@ -127,7 +154,7 @@
 
     document.getElementById('toggle-master').checked = settings.enabled !== false;
     document.getElementById('select-language').value = settings.language || 'auto';
-    updateShieldRail(settings);
+    updateShieldStatus(settings);
 
     document.getElementById('stat-blocked').textContent = formatNumber(stats.blockedCount);
     document.getElementById('stat-verified').textContent = formatNumber(stats.verifiedCount);
@@ -418,7 +445,7 @@
 
       const joinBtn = document.createElement('button');
       joinBtn.type = 'button';
-      joinBtn.className = analysis.robloxInfo.appLaunchUrl ? 'btn btn-secondary btn-sm' : 'btn btn-primary btn-sm';
+      joinBtn.className = analysis.robloxInfo.appLaunchUrl ? 'btn btn-secondary btn-sm' : 'btn btn-safe btn-sm';
       joinBtn.innerHTML = `${SVG.external}<span>${t('btn_open_web')}</span>`;
       joinBtn.addEventListener('click', async () => {
         await sendMsg({ type: 'SKIP_APP_LAUNCH_ONCE', url: analysis.robloxInfo.safeJoinUrl });
@@ -530,17 +557,17 @@
 
   document.getElementById('toggle-layer1').addEventListener('change', async (e) => {
     const r = await sendMsg({ type: 'UPDATE_SETTINGS', patch: { layer1Enabled: e.target.checked } });
-    if (r.ok && r.settings) updateShieldRail(r.settings);
+    if (r.ok && r.settings) updateShieldStatus(r.settings);
   });
 
   document.getElementById('toggle-layer2').addEventListener('change', async (e) => {
     const r = await sendMsg({ type: 'UPDATE_SETTINGS', patch: { layer2Enabled: e.target.checked } });
-    if (r.ok && r.settings) updateShieldRail(r.settings);
+    if (r.ok && r.settings) updateShieldStatus(r.settings);
   });
 
   document.getElementById('toggle-layer3').addEventListener('change', async (e) => {
     const r = await sendMsg({ type: 'UPDATE_SETTINGS', patch: { layer3Enabled: e.target.checked } });
-    if (r.ok && r.settings) updateShieldRail(r.settings);
+    if (r.ok && r.settings) updateShieldStatus(r.settings);
   });
 
   document.getElementById('toggle-direct-app').addEventListener('change', async (e) => {

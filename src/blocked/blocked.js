@@ -58,9 +58,12 @@
     });
   }
 
+  const fallbackReason = lang === 'en'
+    ? 'Destination domain does not match official www.roblox.com.'
+    : 'Tên miền đích không khớp với tên miền chính chủ www.roblox.com.';
   const reasons = Array.isArray(payload.reasons) && payload.reasons.length
     ? payload.reasons
-    : [t('blocked_subtitle')];
+    : [fallbackReason];
   reasons.forEach((r) => {
     const li = document.createElement('li');
     li.textContent = typeof r === 'string' ? r : (r.message || '');
@@ -68,7 +71,6 @@
   });
 
   const backBtn = document.getElementById('btn-back');
-  backBtn.focus();
   backBtn.addEventListener('click', () => {
     if (window.history.length > 1) {
       window.history.back();

@@ -1,4 +1,4 @@
-/* BloxSafe Guard — Scoped Inline Link Shield Styles (Abyssal Sentinel) */
+/* BloxSafe Guard — Scoped Inline Link Shield Styles (Discord-Native Dark Graphite) */
 .bsg-inline-badge {
   display: inline-flex !important;
   align-items: center !important;
@@ -16,7 +16,7 @@
   white-space: nowrap !important;
   user-select: none !important;
   letter-spacing: 0.01em !important;
-  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease !important;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease !important;
 }
 
 .bsg-inline-badge:hover {
@@ -25,7 +25,7 @@
 
 .bsg-inline-badge:focus-visible,
 a.bsg-app-btn:focus-visible {
-  outline: 2px solid #38e4ff !important;
+  outline: 2px solid #9aa9ff !important;
   outline-offset: 2px !important;
 }
 
@@ -38,41 +38,41 @@ a.bsg-app-btn svg {
 }
 
 .bsg-badge-safe {
-  background: #082721 !important;
-  color: #a7f3d0 !important;
-  border: 1px solid #175d4a !important;
+  background: #14261d !important;
+  color: #bbf7d0 !important;
+  border: 1px solid #24593e !important;
 }
 
 .bsg-badge-safe svg {
-  color: #34d399 !important;
+  color: #2dc770 !important;
 }
 
 .bsg-badge-warning {
-  background: #281d08 !important;
+  background: #282112 !important;
   color: #fde68a !important;
-  border: 1px solid #6b4b12 !important;
+  border: 1px solid #614d20 !important;
 }
 
 .bsg-badge-warning svg {
-  color: #fbbf24 !important;
+  color: #f7c552 !important;
 }
 
 .bsg-badge-danger {
-  background: #dc2626 !important;
+  background: #da373c !important;
   color: #ffffff !important;
-  border: 1px solid #f87171 !important;
+  border: 1px solid #f25f64 !important;
 }
 
 a.bsg-link-danger {
   text-decoration: line-through !important;
-  text-decoration-color: #f87171 !important;
-  background: rgba(220, 38, 38, 0.16) !important;
+  text-decoration-color: #f25f64 !important;
+  background: rgba(218, 55, 60, 0.16) !important;
   border-radius: 4px !important;
   padding: 0 3px !important;
 }
 
 a.bsg-link-warning {
-  text-decoration: underline wavy #fbbf24 !important;
+  text-decoration: underline wavy #f0b232 !important;
   text-underline-offset: 3px !important;
 }
 
@@ -91,14 +91,14 @@ a.bsg-app-btn {
   text-decoration: none !important;
   white-space: nowrap !important;
   cursor: pointer !important;
-  background: #38e4ff !important;
-  color: #041519 !important;
-  border: 1px solid #67ecff !important;
-  transition: background 140ms ease, transform 140ms ease !important;
+  background: #5865f2 !important;
+  color: #ffffff !important;
+  border: 1px solid #7280f7 !important;
+  transition: background 120ms ease, transform 120ms ease !important;
 }
 
 a.bsg-app-btn:hover {
-  background: #67ecff !important;
+  background: #4752c4 !important;
   transform: translateY(-1px) !important;
   text-decoration: none !important;
 }

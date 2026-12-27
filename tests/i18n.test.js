@@ -102,3 +102,16 @@ test('3-layer trusted bypass controls, extension-active disable note, and v1.0.0
   assert.match(I18n.MESSAGES.vi.clone_btn_ignore, /tin tưởng/i);
   assert.match(I18n.MESSAGES.vi.ext_notice_footer, /BloxSafe Guard/i);
 });
+
+test('Header protection status summary keys exist with vi/en parity and interpolation', () => {
+  const keys = ['status_all_on', 'status_partial', 'status_paused'];
+  for (const key of keys) {
+    const vi = I18n.MESSAGES.vi[key];
+    const en = I18n.MESSAGES.en[key];
+    assert.ok(typeof vi === 'string' && vi.length > 0, `Missing vi key: ${key}`);
+    assert.ok(typeof en === 'string' && en.length > 0, `Missing en key: ${key}`);
+    assert.ok(!/[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/i.test(en), `Unexpected Vietnamese in EN key ${key}: ${en}`);
+  }
+  assert.ok(I18n.t('vi', 'status_partial', { active: 2 }).includes('2'));
+  assert.ok(I18n.t('en', 'status_partial', { active: 2 }).includes('2'));
+});
