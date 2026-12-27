@@ -1,0 +1,119 @@
+/* BloxSafe Guard — Scoped Inline Link Shield Styles (Abyssal Sentinel) */
+.bsg-inline-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin-left: 6px !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  vertical-align: middle !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+  letter-spacing: 0.01em !important;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease !important;
+}
+
+.bsg-inline-badge:hover {
+  transform: translateY(-1px) !important;
+}
+
+.bsg-inline-badge:focus-visible,
+a.bsg-app-btn:focus-visible {
+  outline: 2px solid #38e4ff !important;
+  outline-offset: 2px !important;
+}
+
+.bsg-inline-badge svg,
+a.bsg-app-btn svg {
+  width: 12px !important;
+  height: 12px !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+}
+
+.bsg-badge-safe {
+  background: #082721 !important;
+  color: #a7f3d0 !important;
+  border: 1px solid #175d4a !important;
+}
+
+.bsg-badge-safe svg {
+  color: #34d399 !important;
+}
+
+.bsg-badge-warning {
+  background: #281d08 !important;
+  color: #fde68a !important;
+  border: 1px solid #6b4b12 !important;
+}
+
+.bsg-badge-warning svg {
+  color: #fbbf24 !important;
+}
+
+.bsg-badge-danger {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: 1px solid #f87171 !important;
+}
+
+a.bsg-link-danger {
+  text-decoration: line-through !important;
+  text-decoration-color: #f87171 !important;
+  background: rgba(220, 38, 38, 0.16) !important;
+  border-radius: 4px !important;
+  padding: 0 3px !important;
+}
+
+a.bsg-link-warning {
+  text-decoration: underline wavy #fbbf24 !important;
+  text-underline-offset: 3px !important;
+}
+
+a.bsg-app-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin-left: 5px !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  vertical-align: middle !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  background: #38e4ff !important;
+  color: #041519 !important;
+  border: 1px solid #67ecff !important;
+  transition: background 140ms ease, transform 140ms ease !important;
+}
+
+a.bsg-app-btn:hover {
+  background: #67ecff !important;
+  transform: translateY(-1px) !important;
+  text-decoration: none !important;
+}
+
+@media (pointer: coarse) {
+  .bsg-inline-badge,
+  a.bsg-app-btn {
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsg-inline-badge,
+  a.bsg-app-btn {
+    transition: none !important;
+  }
+}

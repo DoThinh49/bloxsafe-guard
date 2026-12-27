@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloxSafe Guard — Đã chặn liên kết nguy hiểm</title>
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="shield-card" role="alertdialog" aria-labelledby="block-title" aria-describedby="block-subtitle">
+      <div class="card-topbar">
+        <div class="brand-inline">
+          <img src="../../icons/icon32.png" alt="" width="20" height="20" aria-hidden="true" />
+          <span>BloxSafe Guard</span>
+        </div>
+        <div class="status-cluster">
+          <span class="status-pill danger" data-i18n="blocked_pill_danger">Đã chặn khẩn cấp</span>
+          <span class="status-pill neutral" id="layer-badge">Lớp 2 (Chặn mở tab)</span>
+        </div>
+      </div>
+
+      <header class="card-header">
+        <div class="shield-icon" aria-hidden="true">
+          <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.9-3 9.2-7 10.7C8 20.2 5 15.9 5 11V6l7-3z" />
+            <path d="M12 8.5v4.5" />
+            <path d="M12 16h.01" />
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1 id="block-title">Link Server VIP / Roblox giả mạo</h1>
+          <p class="subtitle" id="block-subtitle" data-i18n="blocked_subtitle">
+            Liên kết đã bị cắt ngang trước khi tải để bảo vệ mật khẩu và cookie phiên đăng nhập Roblox của bạn.
+          </p>
+        </div>
+      </header>
+
+      <div class="card-body">
+        <div class="compare-grid">
+          <div class="compare-box bad">
+            <span class="label" data-i18n="blocked_compare_bad">Tên miền link này trỏ tới (nguy hiểm)</span>
+            <strong class="mono-url" id="fake-domain">—</strong>
+          </div>
+          <div class="compare-box good">
+            <span class="label" data-i18n="blocked_compare_good">Tên miền chính chủ duy nhất của Roblox</span>
+            <strong class="mono-url">www.roblox.com</strong>
+          </div>
+        </div>
+
+        <div class="block-section">
+          <div class="section-label" data-i18n="blocked_url_label">Đường dẫn đã chặn (vô hiệu hóa an toàn)</div>
+          <div class="url-box mono-url" id="defanged-url">—</div>
+        </div>
+
+        <div class="block-section hidden" id="chain-section">
+          <div class="section-label" data-i18n="blocked_chain_label">Chuỗi chuyển hướng đã phát hiện</div>
+          <ol class="chain-list mono-url" id="chain-list"></ol>
+        </div>
+
+        <div class="block-section">
+          <div class="section-label" data-i18n="blocked_reasons_label">Dấu hiệu lừa đảo đã phát hiện</div>
+          <ul class="reason-list" id="reason-list"></ul>
+        </div>
+
+        <div class="safety-tip">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 4.9-3 9.2-7 10.7C8 20.2 5 15.9 5 11V6l7-3z" />
+            <path d="M9.5 12l1.8 1.8L15 10" />
+          </svg>
+          <div>
+            <strong data-i18n="blocked_tip_strong">Cách săn Leviathan an toàn:</strong> <span data-i18n="blocked_tip_body">Hỏi thẳng Username Roblox của chủ phòng rồi tự mở app Roblox trên máy để tìm tên và tham gia thay vì bấm link lạ.</span>
+          </div>
+        </div>
+
+        <div class="feedback-line" id="feedback-line" role="status" aria-live="polite"></div>
+      </div>
+
+      <footer class="card-footer">
+        <button class="btn btn-primary" id="btn-back" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span data-i18n="blocked_btn_back">Quay lại an toàn</span>
+        </button>
+        <button class="btn btn-secondary" id="btn-copy-report" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span data-i18n="btn_copy_report">Copy báo cáo gửi Mod</span>
+        </button>
+        <button class="btn btn-secondary" id="btn-add-blacklist" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M5.6 5.6l12.8 12.8" />
+          </svg>
+          <span data-i18n="blocked_btn_blacklist">Chặn vĩnh viễn</span>
+        </button>
+        <button class="btn btn-ghost" id="btn-bypass" type="button" data-i18n="blocked_btn_bypass">Báo chặn nhầm</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="../core/i18n.js"></script>
+  <script src="../core/detector.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

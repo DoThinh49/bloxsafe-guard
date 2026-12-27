@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloxSafe Guard — Mở thẳng App Roblox</title>
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="launch.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-labelledby="launch-title">
+      <div class="card-topbar">
+        <div class="brand-inline">
+          <img src="../../icons/icon32.png" alt="" width="20" height="20" aria-hidden="true" />
+          <span>BloxSafe Guard</span>
+        </div>
+        <span class="verified-pill">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          <span data-i18n="launch_verified_pill">Đã xác thực roblox.com chính chủ</span>
+        </span>
+      </div>
+
+      <header class="head">
+        <div class="icon" aria-hidden="true">
+          <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="launch-title" data-i18n="launch_title">Đang gọi thẳng App Roblox vào Server VIP</h1>
+          <p class="sub" data-i18n="launch_subtitle">
+            Bỏ qua trang web roblox.com hay bị lỗi trên mạng VN (VNG) mà không cần bật VPN.
+          </p>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="info-box">
+          <div class="row">
+            <span class="lbl" data-i18n="launch_lbl_category">Phân loại</span>
+            <strong id="launch-category">Link Server VIP Chính Chủ</strong>
+          </div>
+          <div class="row hidden" id="place-row">
+            <span class="lbl" data-i18n="launch_lbl_game">Trò chơi</span>
+            <strong id="launch-place">—</strong>
+          </div>
+          <div class="row">
+            <span class="lbl" data-i18n="launch_lbl_uri">Lệnh gọi ứng dụng</span>
+            <code class="mono-url" id="launch-uri">—</code>
+          </div>
+        </div>
+
+        <div class="tip">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 16v-4M12 8h.01" />
+          </svg>
+          <div>
+            <strong data-i18n="launch_tip_strong">Mẹo mở 1 chạm lần sau:</strong> <span data-i18n="launch_tip_body">Khi trình duyệt hiện hộp thoại "Open Roblox?", hãy tick ô Always allow (Luôn cho phép) rồi chọn Open Roblox.</span>
+          </div>
+        </div>
+
+        <div class="status" id="launch-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <footer class="actions">
+        <button class="btn btn-primary" id="btn-launch-app" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+          </svg>
+          <span data-i18n="launch_btn_app">Mở thẳng App Roblox ngay</span>
+        </button>
+        <button class="btn btn-secondary" id="btn-open-web" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <path d="M15 3h6v6" />
+            <path d="M10 14L21 3" />
+          </svg>
+          <span data-i18n="launch_btn_web">Mở bằng Web (nếu bật VPN)</span>
+        </button>
+        <button class="btn btn-secondary" id="btn-copy-uri" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span data-i18n="launch_btn_copy">Copy roblox://</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="../core/i18n.js"></script>
+  <script src="launch.js"></script>
+</body>
+</html>

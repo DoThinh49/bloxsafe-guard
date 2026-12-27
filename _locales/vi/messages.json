@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "BloxSafe Guard — Chống Link Server VIP Giả"
+  },
+  "extShortName": {
+    "message": "BloxSafe"
+  },
+  "extDescription": {
+    "message": "Bảo vệ 3 lớp cho người chơi Roblox & Blox Fruits khỏi link Server VIP giả mạo, che link Markdown, link rút gọn độc hại và trang đăng nhập Roblox nhái."
+  },
+  "extActionTitle": {
+    "message": "BloxSafe Guard — Soi Link Server VIP & Bảo Vệ Acc Roblox"
+  }
+}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloxSafe Guard</title>
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="shell-header">
+    <div class="header-main">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="BloxSafe Guard" width="32" height="32" class="brand-logo" />
+        <div class="brand-meta">
+          <div class="brand-row">
+            <h1 class="brand-name">BloxSafe Guard</h1>
+            <span class="version-tag tabular">v1.5</span>
+          </div>
+          <!-- Signature Move: 3-Layer Shield Status Rail -->
+          <div class="shield-rail" id="shield-rail" aria-label="Protection layers">
+            <span class="rail-seg active" id="rail-l1" data-i18n-title="rail_l1_title">
+              <span class="rail-dot" aria-hidden="true"></span><span data-i18n="rail_l1">Gắn nhãn</span>
+            </span>
+            <span class="rail-seg active" id="rail-l2" data-i18n-title="rail_l2_title">
+              <span class="rail-dot" aria-hidden="true"></span><span data-i18n="rail_l2">Chặn tab</span>
+            </span>
+            <span class="rail-seg active" id="rail-l3" data-i18n-title="rail_l3_title">
+              <span class="rail-dot" aria-hidden="true"></span><span data-i18n="rail_l3">Chặn web nhái</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <label class="switch" data-i18n-title="master_toggle_aria">
+        <input type="checkbox" id="toggle-master" aria-label="Toggle BloxSafe Guard" checked />
+        <span class="slider" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <!-- Compact Telemetry Strip -->
+    <div class="telemetry-strip" aria-label="Stats">
+      <div class="tele-item">
+        <span class="tele-label" data-i18n="stat_blocked">Đã chặn</span>
+        <strong class="tele-val danger tabular" id="stat-blocked">0</strong>
+      </div>
+      <div class="tele-sep" aria-hidden="true"></div>
+      <div class="tele-item">
+        <span class="tele-label" data-i18n="stat_verified">Roblox thật</span>
+        <strong class="tele-val safe tabular" id="stat-verified">0</strong>
+      </div>
+      <div class="tele-sep" aria-hidden="true"></div>
+      <div class="tele-item">
+        <span class="tele-label" data-i18n="stat_community">Blacklist CĐ</span>
+        <strong class="tele-val info tabular" id="stat-community">0</strong>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="BloxSafe Guard Navigation">
+    <button class="tab-btn active" role="tab" id="tab-btn-inspector" aria-selected="true" aria-controls="tab-inspector" data-tab="inspector" tabindex="0">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l7 3v5c0 4.9-3 9.2-7 10.7C8 20.2 5 15.9 5 11V6l7-3z" />
+        <path d="M9.5 12l1.8 1.8L15 10" />
+      </svg>
+      <span data-i18n="tab_inspector">Soi Link</span>
+    </button>
+    <button class="tab-btn" role="tab" id="tab-btn-history" aria-selected="false" aria-controls="tab-history" data-tab="history" tabindex="-1">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+      <span data-i18n="tab_history">Lịch sử</span>
+      <span class="tab-count tabular hidden" id="history-tab-count">0</span>
+    </button>
+    <button class="tab-btn" role="tab" id="tab-btn-lists" aria-selected="false" aria-controls="tab-lists" data-tab="lists" tabindex="-1">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+        <circle cx="9" cy="6" r="2" fill="var(--bg-shell)" />
+        <circle cx="15" cy="12" r="2" fill="var(--bg-shell)" />
+        <circle cx="11" cy="18" r="2" fill="var(--bg-shell)" />
+      </svg>
+      <span data-i18n="tab_settings">Cài đặt</span>
+    </button>
+  </nav>
+
+  <main class="workspace">
+    <!-- TAB 1: INSPECTOR & SAFE JOIN -->
+    <section class="tab-panel active" id="tab-inspector" role="tabpanel" aria-labelledby="tab-btn-inspector">
+      <div class="band band-primary">
+        <label class="field-label" for="inspect-input" data-i18n="inspect_label">Kiểm tra link Server VIP, Profile hoặc link rút gọn</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="inspect-input"
+            data-i18n-placeholder="inspect_placeholder"
+            placeholder="Dán link roblox.com/share?... hoặc link Markdown"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="inspect-helper inspect-error"
+          />
+          <button class="btn btn-primary" id="btn-inspect" type="button" data-i18n="inspect_btn">Soi ngay</button>
+        </div>
+        <p class="field-error hidden" id="inspect-error" role="alert"></p>
+        <p class="helper-text" id="inspect-helper" data-i18n="inspect_helper">
+          Hỗ trợ dán cả câu chat hoặc link Markdown trên Discord; giải mã link rút gọn không gửi cookie.
+        </p>
+
+        <div class="verdict-card hidden" id="inspect-result" aria-live="polite">
+          <div class="verdict-head">
+            <span class="verdict-icon" id="res-icon" aria-hidden="true"></span>
+            <div class="verdict-head-text">
+              <div class="verdict-title-row">
+                <strong class="verdict-title" id="res-title"></strong>
+                <span class="verdict-badge" id="res-badge">An toàn</span>
+              </div>
+              <div class="verdict-domain mono-url" id="res-domain"></div>
+            </div>
+          </div>
+
+          <div class="domain-diff hidden" id="res-diff">
+            <div class="diff-col bad">
+              <span class="diff-lbl" data-i18n="diff_bad_label">Tên miền đích thật</span>
+              <strong class="mono-url" id="diff-bad-host">—</strong>
+            </div>
+            <div class="diff-col good">
+              <span class="diff-lbl" data-i18n="diff_good_label">Chính chủ duy nhất</span>
+              <strong class="mono-url">www.roblox.com</strong>
+            </div>
+          </div>
+
+          <div class="verdict-meta mono-url hidden" id="res-meta"></div>
+          <div class="verdict-chain mono-url hidden" id="res-chain"></div>
+          <ul class="verdict-reasons" id="res-reasons"></ul>
+          <div class="verdict-actions" id="res-actions"></div>
+        </div>
+      </div>
+
+      <div class="band band-recessed">
+        <label class="field-label" for="username-input" data-i18n="username_label">Vào phòng bằng Username Roblox (không cần link)</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="username-input"
+            data-i18n-placeholder="username_placeholder"
+            placeholder="Nhập Username chủ phòng (vd: TenNguoiChoi)"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="username-error"
+          />
+          <button class="btn btn-secondary" id="btn-find-user" type="button">
+            <span data-i18n="username_btn">Tìm trên Roblox</span>
+          </button>
+        </div>
+        <p class="field-error hidden" id="username-error" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- TAB 2: BLOCKED HISTORY -->
+    <section class="tab-panel" id="tab-history" role="tabpanel" aria-labelledby="tab-btn-history">
+      <div class="band">
+        <div class="section-bar">
+          <h2 class="section-heading" data-i18n="history_heading">Nhật ký link đã chặn</h2>
+          <button class="btn-text-danger" id="btn-clear-history" type="button" data-i18n="history_clear">Xóa lịch sử</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS & LISTS -->
+    <section class="tab-panel" id="tab-lists" role="tabpanel" aria-labelledby="tab-btn-lists">
+      <div class="band">
+        <div class="row-between">
+          <div>
+            <h2 class="section-heading" data-i18n="lang_heading">Ngôn ngữ hiển thị</h2>
+            <p class="helper-text" data-i18n="lang_label">Tự động theo trình duyệt hoặc chọn thủ công</p>
+          </div>
+          <select id="select-language" class="lang-select" aria-label="Display language">
+            <option value="auto" data-i18n="lang_auto">Tự động (Auto)</option>
+            <option value="vi" data-i18n="lang_vi">Tiếng Việt</option>
+            <option value="en" data-i18n="lang_en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="row-between">
+          <div>
+            <h2 class="section-heading" data-i18n="community_heading">Danh sách đen cộng đồng (GitHub)</h2>
+            <p class="helper-text" id="sync-status-text">Chưa đồng bộ</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-sync-now" type="button" data-i18n="community_sync_btn">Cập nhật</button>
+        </div>
+
+        <div class="feed-status-list" id="feed-status-list"></div>
+
+        <div class="input-row mt-10">
+          <input
+            type="text"
+            id="custom-feed-input"
+            data-i18n-placeholder="custom_feed_placeholder"
+            placeholder="Thêm URL nguồn JSON/TXT công khai..."
+            spellcheck="false"
+            aria-label="Custom blocklist URL"
+          />
+          <button class="btn btn-secondary btn-sm" id="btn-add-feed" type="button" data-i18n="custom_feed_btn">Thêm nguồn</button>
+        </div>
+        <div id="custom-feeds-chips" class="chip-list"></div>
+      </div>
+
+      <div class="band">
+        <h2 class="section-heading" data-i18n="personal_lists_heading">Danh sách tên miền cá nhân</h2>
+        <div class="sub-field">
+          <label class="sub-label" for="blacklist-input" data-i18n="blacklist_label">Chặn vĩnh viễn</label>
+          <div class="input-row">
+            <input type="text" id="blacklist-input" data-i18n-placeholder="blacklist_placeholder" placeholder="vd: fake-vip.xyz" spellcheck="false" />
+            <button class="btn btn-danger btn-sm" id="btn-add-bl" type="button" data-i18n="blacklist_btn">Chặn tên miền</button>
+          </div>
+          <div id="blacklist-chips" class="chip-list"></div>
+        </div>
+
+        <div class="sub-field">
+          <label class="sub-label" for="whitelist-input" data-i18n="whitelist_label">Ngoại lệ tin cậy</label>
+          <div class="input-row">
+            <input type="text" id="whitelist-input" data-i18n-placeholder="whitelist_placeholder" placeholder="vd: trang-tin-cay.com" spellcheck="false" />
+            <button class="btn btn-primary btn-sm" id="btn-add-wl" type="button" data-i18n="whitelist_btn">Thêm tin cậy</button>
+          </div>
+          <div id="whitelist-chips" class="chip-list"></div>
+        </div>
+      </div>
+
+      <div class="band">
+        <h2 class="section-heading" data-i18n="protection_heading">Cấu hình bảo vệ</h2>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span data-i18n="toggle_l1">Gắn nhãn link và bắt che link Markdown trên web</span>
+            <input type="checkbox" id="toggle-layer1" checked />
+          </label>
+          <label class="toggle-row">
+            <span data-i18n="toggle_l2">Chặn mở tab giả và tự giải mã link rút gọn</span>
+            <input type="checkbox" id="toggle-layer2" checked />
+          </label>
+          <label class="toggle-row">
+            <span data-i18n="toggle_l3">Chặn trang đăng nhập Roblox giả mạo</span>
+            <input type="checkbox" id="toggle-layer3" checked />
+          </label>
+          <label class="toggle-row">
+            <span data-i18n="toggle_direct_app">Mở thẳng App Roblox cho link Server VIP thật (Né web VNG)</span>
+            <input type="checkbox" id="toggle-direct-app" checked />
+          </label>
+          <label class="toggle-row">
+            <span data-i18n="toggle_community">Tự động cập nhật danh sách đen cộng đồng (12 tiếng/lần)</span>
+            <input type="checkbox" id="toggle-community" checked />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../core/i18n.js"></script>
+  <script src="../core/detector.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

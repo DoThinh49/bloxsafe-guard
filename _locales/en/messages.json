@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "BloxSafe Guard — Roblox VIP Link Shield"
+  },
+  "extShortName": {
+    "message": "BloxSafe"
+  },
+  "extDescription": {
+    "message": "3-layer shield protecting Roblox & Blox Fruits players against fake VIP server links, Discord Markdown spoofing, malicious shorteners, and cloned Roblox login pages."
+  },
+  "extActionTitle": {
+    "message": "BloxSafe Guard — Inspect Roblox VIP Links"
+  }
+}
