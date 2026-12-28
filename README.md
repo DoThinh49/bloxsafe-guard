@@ -20,12 +20,25 @@
   </p>
 
   <p>
+    <a href="https://github.com/DoThinh49/bloxsafe-guard/actions/workflows/test.yml">
+      <img src="https://github.com/DoThinh49/bloxsafe-guard/actions/workflows/test.yml/badge.svg" alt="Tests" />
+    </a>
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-3f4147" alt="MIT License" />
+    </a>
+  </p>
+
+  <p>
     <a href="#tải-về--cài-đặt-trên-pc">Tải về &amp; Cài đặt</a> ·
     <a href="#tính-năng-chính">Tính năng</a> ·
     <a href="#cách-dùng-hằng-ngày">Cách dùng</a> ·
     <a href="#xử-lý-sự-cố">Xử lý sự cố</a> ·
     <a href="#dành-cho-lập-trình-viên">Dành cho Dev</a>
   </p>
+
+  <br />
+
+  <img alt="Giao diện Popup BloxSafe Guard v1.0" src="docs/popup-preview.png" width="408" />
 
 </div>
 
@@ -102,9 +115,12 @@
 
 ```text
 bloxsafe-guard/
+├── .github/workflows/test.yml        # GitHub Actions kiểm thử tự động
 ├── manifest.json                     # Cấu hình Manifest V3 (v1.0.0) & quyền
+├── LICENSE                           # Giấy phép mã nguồn mở MIT
 ├── _locales/{en,vi}/messages.json    # Tên & mô tả tiện ích song ngữ
 ├── icons/                            # icon.svg (vector gốc) & icon{16,32,48,128}.png
+├── docs/popup-preview.png            # Ảnh xem trước giao diện Popup trong README
 ├── assets/fonts/                     # Font tự lưu: Be Vietnam Pro & JetBrains Mono
 ├── src/
 │   ├── core/detector.js              # Bộ phân tích URL, Punycode, Markdown, DOM clone, roblox://
@@ -141,5 +157,11 @@ node demo/serve-demo.js
 ```
 
 </details>
+
+---
+
+## Giấy phép
+
+Phát hành theo giấy phép mã nguồn mở [MIT](LICENSE).
 
 <p align="right">(<a href="#readme-top">↑ Lên đầu trang</a>)</p>
